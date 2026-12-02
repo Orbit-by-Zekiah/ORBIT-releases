@@ -63,6 +63,10 @@
     .then((rel) => {
       if (!rel?.tag_name) return;
       const v = rel.tag_name.startsWith('v') ? rel.tag_name : 'v' + rel.tag_name;
+      // only replace the page's version with a newer one (the page can be ahead while a release is being made)
+      const num = (t) => (t.match(/d+/g) || []).map(Number), cur = num($('[data-version]')?.textContent || ''), got = num(v);
+      const newer = got.some((n, i) => n !== (cur[i] ?? 0)) && got.findIndex((n, i) => n !== (cur[i] ?? 0)) === got.findIndex((n, i) => n > (cur[i] ?? 0));
+      if (!newer) return;
       $$('[data-version]').forEach((el) => { el.textContent = v; });
       if (rel.published_at) { const d = new Date(rel.published_at); $$('[data-date]').forEach((el) => { el.textContent = d.toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }); }); }
     })
