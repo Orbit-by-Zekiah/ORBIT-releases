@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ORBIT: your desktop, in orbit</title>
+  <meta name="description" content="ORBIT is a live voice assistant and agentic OS for Windows, powered by Claude. Talk to it, hand it work, and automate the rest.">
+  <meta name="author" content="Zekiah Rei">
+  <meta property="og:title" content="ORBIT">
+  <meta property="og:description" content="A live voice assistant and agentic OS for Windows, powered by Claude.">
+  <meta property="og:image" content="assets/orbit-icon-256.png">
+  <meta name="theme-color" content="#07040f">
+  <link rel="icon" type="image/png" href="assets/orbit-icon-64.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav" id="top">
+    <a class="brand" href="#top" aria-label="ORBIT home"><img src="assets/orbit-logo.svg" alt=""><span>ORBIT</span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#about">About</a><a href="#features">Features</a><a href="#latest">Latest</a><a href="#marketplace">Marketplace</a><a href="#credits">Credits</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="https://github.com/Orbit-by-Zekiah/ORBIT-releases/releases/latest" target="_blank" rel="noopener">Install</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main>
+    <!-- hero: the one place the plexus moves -->
+    <section class="hero">
+      <canvas class="plexus" aria-hidden="true"></canvas>
+      <div class="hero-in">
+        <p class="eyebrow"><i class="dot"></i>Agentic OS for Windows · powered by Claude</p>
+        <h1>Your desktop,<br><span class="grad">in orbit.</span></h1>
+        <p class="lede">ORBIT is a live voice assistant that sits beside your cursor. Talk to it, hand it real work, and let it run the rest on its own: chats, Claude Code, routines and automations, all on your Claude plan.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://github.com/Orbit-by-Zekiah/ORBIT-releases/releases/latest" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>Install for Windows</a>
+          <a class="btn btn-ghost" href="#latest">What's new in <span data-version>v1.3.0</span></a>
+        </div>
+        <p class="fine">Windows 10 and 11 · needs a Claude Pro or Max plan</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="halo"></div>
+        <img src="assets/orbit-logo.svg" alt="">
+      </div>
+    </section>
+
+    <!-- about -->
+    <section class="sec" id="about">
+      <div class="about-head">
+      <div class="sec-head">
+        <p class="kicker">About</p>
+        <h2>An assistant that actually does the work</h2>
+        <p class="sub">Most assistants answer. ORBIT acts. It hears you the moment you say its name, lets you cut in mid-sentence, sees what's on your screen, and works in your apps and folders with Claude doing the thinking.</p>
+      </div>
+      <div class="about-avatar" aria-label="ORBIT's avatar" role="img"><i class="av-glow"></i><canvas></canvas></div>
+      </div>
+      <div class="about">
+        <div class="about-card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+          <h3>Talk</h3>
+          <p>Say "ORBIT" and keep going. No wake word between turns, and you can talk over it any time: it stops and listens.</p>
+        </div>
+        <div class="about-card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4zM8 20h8M12 16v4"/></svg>
+          <h3>Work</h3>
+          <p>Chats and productions run Claude Code in your project folders, with live steps, diffs, approvals and a desk beside the chat.</p>
+        </div>
+        <div class="about-card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h4v4H5zM15 14h4v4h-4zM9 8h3a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2"/></svg>
+          <h3>Automate</h3>
+          <p>Wire triggers to actions on a node canvas. Most blocks are free and local; only the ones marked AI use Claude.</p>
+        </div>
+      </div>
+      <div class="about-split">
+        <div class="about-plexus" aria-hidden="true"><canvas class="plexus plexus-still"></canvas><img src="assets/orbit-logo.svg" alt=""></div>
+        <div>
+          <h3 class="h3">Why the plexus?</h3>
+          <p>ORBIT's look is a plexus: points joined by light, like a star map. It's how ORBIT thinks about your work, too. Skills, agents, routines, automations and productions are separate points, and ORBIT is the line that connects them.</p>
+          <ul class="ticks">
+            <li>Runs on your own Claude plan: no API keys, no extra bill</li>
+            <li>Your memory stays on your PC as plain Markdown, with optional private GitHub sync</li>
+            <li>Anything that spends, sends or deletes waits for your OK</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- features -->
+    <section class="sec" id="features">
+      <div class="sec-head">
+        <p class="kicker">Features</p>
+        <h2>Everything lives in the Core</h2>
+        <p class="sub">One full-screen hub for your chats, skills, memory, automations and usage. Open it, find anything, close it, and ORBIT goes back to floating beside your cursor.</p>
+      </div>
+      <div class="grid">
+        <article class="feat"><b>Live voice</b><p>Barge-in, short replies out loud, captions when ORBIT is muted, and two personas to pick from.</p></article>
+        <article class="feat"><b>Claude Code chats</b><p>Permission modes, step-by-step diffs, rewind, queued messages, @ files, terminal, preview and worktrees.</p></article>
+        <article class="feat"><b>Productions and desks</b><p>A project chat with desks beside it, like artifacts. Keep several desks per production and switch between them as tabs.</p></article>
+        <article class="feat accent"><b>Automations</b><p>A node canvas: new file in a folder, a schedule, a web hook or an ORBIT event, wired to copy, save, post, notify, skills and more.</p></article>
+        <article class="feat"><b>Routines</b><p>Your daily jobs on a timer or a spoken phrase, built from blocks, with token costs and daily caps.</p></article>
+        <article class="feat"><b>Skills and plugins</b><p>Claude Code-style plugins and skills, each with its own model and effort, plus subagents and background tasks.</p></article>
+        <article class="feat"><b>Memory galaxy</b><p>Notes you can read, linked like a star map, searchable in an instant. Nothing leaves your PC unless you sync it.</p></article>
+        <article class="feat"><b>Usage that's honest</b><p>Your 5-hour and weekly plan limits, where tokens went, and a light that shows when the cache is warm.</p></article>
+      </div>
+    </section>
+
+    <!-- latest version -->
+    <section class="sec" id="latest">
+      <div class="sec-head">
+        <p class="kicker">Latest version</p>
+        <h2>ORBIT <span data-version>v1.3.0</span></h2>
+        <p class="sub"><span data-date>December 2026</span> · ORBIT updates itself: you'll get each new version automatically.</p>
+      </div>
+      <div class="release">
+        <div class="release-main">
+          <h3 class="h3">What's new</h3>
+          <ul class="changes">
+            <li><span class="tag new">New</span><div><b>Automation canvas</b><p>Build automations by dragging blocks and wiring them, with If branches, live run glow and Test this block.</p></div></li>
+            <li><span class="tag new">New</span><div><b>Desk tabs</b><p>One production can keep several desks and switch between them, like Claude artifacts.</p></div></li>
+            <li><span class="tag new">New</span><div><b>Follow a routine</b><p>Start an automation every time a routine runs, or on a schedule at a time and days you pick.</p></div></li>
+            <li><span class="tag">Better</span><div><b>ORBIT builds automations for you</b><p>Describe what you want out loud; ORBIT asks for what's missing, builds it and opens it on the canvas.</p></div></li>
+            <li><span class="tag">Better</span><div><b>New look</b><p>A new plexus "O" app icon, an Automations ring on the Core planet, and calmer usage bars.</p></div></li>
+          </ul>
+          <a class="link" href="https://github.com/Orbit-by-Zekiah/ORBIT-releases/releases" target="_blank" rel="noopener">All releases on GitHub →</a>
+        </div>
+        <aside class="install" id="install">
+          <h3 class="h3">Install in a minute</h3>
+          <ol class="steps">
+            <li><b>Download</b> the installer from the latest release.</li>
+            <li><b>Run it.</b> ORBIT installs and opens on its own.</li>
+            <li><b>Sign in</b> with your Claude account (Pro or Max).</li>
+            <li><b>Say "ORBIT".</b> That's it.</li>
+          </ol>
+          <a class="btn btn-primary wide" href="https://github.com/Orbit-by-Zekiah/ORBIT-releases/releases/latest" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>Download <span data-version>v1.3.0</span></a>
+          <p class="fine">Windows 10 or 11, 64-bit</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- marketplace (placeholders) -->
+    <section class="sec" id="marketplace">
+      <div class="sec-head">
+        <p class="kicker">Marketplace</p>
+        <h2>Plugins and skills</h2>
+        <p class="sub">Add new abilities to ORBIT in a click. The marketplace is opening soon; here's a preview of what's coming.</p>
+      </div>
+      <div class="market-bar">
+        <div class="seg" role="tablist" aria-label="Marketplace category">
+          <button role="tab" class="on" data-cat="all" aria-selected="true">All</button>
+          <button role="tab" data-cat="plugin" aria-selected="false">Plugins</button>
+          <button role="tab" data-cat="skill" aria-selected="false">Skills</button>
+        </div>
+        <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><input type="search" placeholder="Search plugins and skills" aria-label="Search plugins and skills"></label>
+      </div>
+      <div class="market" aria-live="polite"></div>
+      <p class="market-empty" hidden>Nothing matches that yet.</p>
+      <div class="submit">
+        <div><b>Made something for ORBIT?</b><p>Plugins use Claude Code's format, so a plugin you already have likely works. Publishing to the marketplace opens with it.</p></div>
+        <a class="btn btn-ghost" href="https://github.com/Orbit-by-Zekiah/ORBIT-releases" target="_blank" rel="noopener">Follow on GitHub</a>
+      </div>
+    </section>
+
+    <!-- credits -->
+    <section class="sec credits" id="credits">
+      <div class="credit-card">
+        <img src="assets/orbit-logo.svg" alt="" class="credit-logo">
+        <div>
+          <p class="kicker">Credits</p>
+          <h2>Made by Zekiah Rei</h2>
+          <p class="sub">ORBIT is designed and built by Zekiah Rei: the app, the Core, the voice, the look and this site.</p>
+          <ul class="thanks">
+            <li>Powered by <b>Claude</b> through the Claude Agent SDK by Anthropic</li>
+            <li>3D with <b>three.js</b></li>
+            <li>Type set in <b>Michroma</b>, <b>Manrope</b> and <b>Exo 2</b></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a class="brand" href="#top"><img src="assets/orbit-logo.svg" alt=""><span>ORBIT</span></a>
+    <p>© 2026 Zekiah Rei. All rights reserved. ORBIT isn't made or endorsed by Anthropic; Claude is a trademark of Anthropic.</p>
+    <nav aria-label="Footer"><a href="https://github.com/Orbit-by-Zekiah/ORBIT-releases" target="_blank" rel="noopener">GitHub</a><a href="#latest">Releases</a><a href="#credits">Credits</a></nav>
+  </footer>
+  <script src="main.js"></script>
+  <script type="module" src="avatar-mount.js"></script>
+</body>
+</html>
