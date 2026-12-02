@@ -72,7 +72,7 @@
     })
     .catch(() => {});
 
-  /* ---------- marketplace (placeholders until it opens) ---------- */
+  /* ---------- marketplace: real plugins from plugins/plugins.json, then "coming soon" placeholders ---------- */
   const IC = {
     plug: '<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/>',
     spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
@@ -83,7 +83,10 @@
     broom: '<path d="M14 4l6 6M12 6l6 6-6 6H6v-6z"/>',
     note: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/>',
     folder: '<path d="M3 7h7l2 2h9v10H3z"/>',
+    code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+    film: '<path d="M4 5h16v14H4zM8 5v14M16 5v14M4 9h4M4 15h4M16 9h4M16 15h4"/>',
   };
+  let LIVE = []; // filled from plugins/plugins.json
   const ITEMS = [
     { kind: 'plugin', name: 'Spotify Remote', by: 'ORBIT', ic: 'music', text: 'Play, skip and queue songs by voice, and show what\'s playing on the planet.' },
     { kind: 'plugin', name: 'Calendar Sync', by: 'ORBIT', ic: 'cal', text: 'Read and add events from your calendar; routines can start from your schedule.' },
@@ -99,13 +102,14 @@
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const render = () => {
     const term = q.value.trim().toLowerCase();
-    const list = ITEMS.filter((it) => (cat === 'all' || it.kind === cat) && (!term || (it.name + ' ' + it.text + ' ' + it.by).toLowerCase().includes(term)));
+    const list = [...LIVE, ...ITEMS].filter((it) => (cat === 'all' || it.kind === cat) && (!term || (it.name + ' ' + it.text + ' ' + it.by + ' ' + (it.skills || []).join(' ')).toLowerCase().includes(term)));
     market.innerHTML = list.map((it, i) => `
-      <article class="item ${it.kind}" style="animation-delay:${i * 40}ms">
+      <article class="item ${it.kind}${it.file ? ' live' : ''}" style="animation-delay:${i * 40}ms">
         <div class="item-top"><span class="item-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[it.ic] || IC.plug}</svg></span>
           <div><h3>${esc(it.name)}</h3><span class="by">by ${esc(it.by)}</span></div></div>
         <p>${esc(it.text)}</p>
-        <div class="item-foot"><span class="kind">${it.kind}</span><span class="soon">Coming soon</span></div>
+        ${it.skills ? `<div class="chips">${it.skills.map((k) => `<span>/${esc(k)}</span>`).join('')}</div>` : ''}
+        <div class="item-foot"><span class="kind">${it.kind}${it.version ? ' · v' + esc(it.version) : ''}</span>${it.file ? `<a class="get" href="${esc(it.file)}" download>Download <em>${esc(it.size || '')}</em></a>` : '<span class="soon">Coming soon</span>'}</div>
       </article>`).join('') + (list.length && !term ? `<article class="item placeholder"><p>More plugins and skills<br>when the marketplace opens</p></article>` : '');
     empty.hidden = list.length > 0;
   };
@@ -116,4 +120,5 @@
   }));
   q.addEventListener('input', render);
   render();
+  fetch('plugins/plugins.json').then((r) => (r.ok ? r.json() : null)).then((j) => { LIVE = (j?.plugins || []).map((p) => ({ ...p, ic: p.icon })); render(); }).catch(() => {});
 })();

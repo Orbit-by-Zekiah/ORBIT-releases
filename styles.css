@@ -189,3 +189,11 @@ h2 { margin: 0; font: 400 clamp(28px, 3.6vw, 44px)/1.15 'Michroma', sans-serif; 
   .credit-card { grid-template-columns: 1fr; gap: 22px; } .credit-logo { width: 96px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; } }
+
+/* marketplace: real plugins (download button, the skills inside) */
+.item.live { border-color: rgba(255, 95, 162, .35); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: rgba(150, 95, 240, .12); color: var(--lav); }
+.get { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: var(--mag); color: #fff; font-weight: 600; font-size: 13.5px; box-shadow: 0 4px 18px rgba(255, 95, 162, .35); transition: transform .2s, box-shadow .2s; }
+.get:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(255, 95, 162, .5); }
+.get em { font-style: normal; font-weight: 400; opacity: .8; font-size: 12px; }

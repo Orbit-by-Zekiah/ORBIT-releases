@@ -1,0 +1,28 @@
+{
+  "plugins": [
+    {
+      "id": "orbit-software-engineer",
+      "kind": "plugin",
+      "name": "Software Engineer",
+      "by": "ORBIT",
+      "version": "1.0.0",
+      "icon": "code",
+      "text": "Build apps the way a senior engineer would: a brief, a design with diagrams, thin slices, run and test, review and polish. Also reverse engineers how existing apps and formats work.",
+      "skills": ["software-engineer", "reverse-engineer", "diagram"],
+      "file": "plugins/orbit-software-engineer-1.0.0.zip",
+      "size": "10 KB"
+    },
+    {
+      "id": "higgsfield-production",
+      "kind": "plugin",
+      "name": "Higgsfield Video Production",
+      "by": "ORBIT",
+      "version": "1.0.0",
+      "icon": "film",
+      "text": "End-to-end AI video through Higgsfield, from script to a rendered edit on the Full Production Desk: timeline, captions, b-roll, music and render, with one folder per client.",
+      "skills": ["higgsfield-full-production", "client-qa"],
+      "file": "plugins/higgsfield-production-1.0.0.zip",
+      "size": "1.7 MB"
+    }
+  ]
+}
