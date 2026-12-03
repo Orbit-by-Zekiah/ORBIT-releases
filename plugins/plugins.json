@@ -8,7 +8,11 @@
       "version": "1.0.0",
       "icon": "code",
       "text": "Build apps the way a senior engineer would: a brief, a design with diagrams, thin slices, run and test, review and polish. Also reverse engineers how existing apps and formats work.",
-      "skills": ["software-engineer", "reverse-engineer", "diagram"],
+      "skills": [
+        "software-engineer",
+        "reverse-engineer",
+        "diagram"
+      ],
       "file": "plugins/orbit-software-engineer-1.0.0.zip",
       "size": "10 KB"
     },
@@ -20,9 +24,70 @@
       "version": "1.0.0",
       "icon": "film",
       "text": "End-to-end AI video through Higgsfield, from script to a rendered edit on the Full Production Desk: timeline, captions, b-roll, music and render, with one folder per client.",
-      "skills": ["higgsfield-full-production", "client-qa"],
+      "skills": [
+        "higgsfield-full-production",
+        "client-qa"
+      ],
       "file": "plugins/higgsfield-production-1.0.0.zip",
       "size": "1.7 MB"
+    }
+  ],
+  "agents": [
+    {
+      "id": "doc-writer",
+      "kind": "agent",
+      "name": "Doc Writer",
+      "by": "ORBIT",
+      "version": "1.0.0",
+      "icon": "doc",
+      "model": "sonnet",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write",
+        "Edit"
+      ],
+      "text": "Writes or updates READMEs, setup guides and changelog entries from the code itself, in plain words a newcomer can follow.",
+      "file": "agents/doc-writer.md",
+      "size": "2.3 KB"
+    },
+    {
+      "id": "test-writer",
+      "kind": "agent",
+      "name": "Test Writer",
+      "by": "ORBIT",
+      "version": "1.0.0",
+      "icon": "check",
+      "model": "sonnet",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write",
+        "Edit",
+        "Bash"
+      ],
+      "text": "Writes focused tests in your project's own framework and style, runs them, and reports what passed and any bugs they caught.",
+      "file": "agents/test-writer.md",
+      "size": "2.4 KB"
+    },
+    {
+      "id": "video-scripter",
+      "kind": "agent",
+      "name": "Video Scripter",
+      "by": "ORBIT",
+      "version": "1.0.0",
+      "icon": "film",
+      "model": "sonnet",
+      "tools": [
+        "WebSearch",
+        "WebFetch",
+        "Read"
+      ],
+      "text": "Turns an idea into a ready-to-shoot short video script: three hooks, timed beats, on-screen text, shots, caption and hashtags.",
+      "file": "agents/video-scripter.md",
+      "size": "2.3 KB"
     }
   ]
 }

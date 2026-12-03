@@ -64,7 +64,7 @@
       if (!rel?.tag_name) return;
       const v = rel.tag_name.startsWith('v') ? rel.tag_name : 'v' + rel.tag_name;
       // only replace the page's version with a newer one (the page can be ahead while a release is being made)
-      const num = (t) => (t.match(/d+/g) || []).map(Number), cur = num($('[data-version]')?.textContent || ''), got = num(v);
+      const num = (t) => (t.match(/\d+/g) || []).map(Number), cur = num($('[data-version]')?.textContent || ''), got = num(v);
       const newer = got.some((n, i) => n !== (cur[i] ?? 0)) && got.findIndex((n, i) => n !== (cur[i] ?? 0)) === got.findIndex((n, i) => n > (cur[i] ?? 0));
       if (!newer) return;
       $$('[data-version]').forEach((el) => { el.textContent = v; });
@@ -85,8 +85,11 @@
     folder: '<path d="M3 7h7l2 2h9v10H3z"/>',
     code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
     film: '<path d="M4 5h16v14H4zM8 5v14M16 5v14M4 9h4M4 15h4M16 9h4M16 15h4"/>',
+    doc: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/>',
+    check: '<path d="M5 12l5 5L20 7"/>',
+    robot: '<path d="M6 8h12v10H6zM12 4v4M9 12h.01M15 12h.01M9 15h6M3 12v3M21 12v3"/>',
   };
-  let LIVE = []; // filled from plugins/plugins.json
+  let LIVE = []; // filled from plugins/plugins.json (plugins and agents)
   const ITEMS = [
     { kind: 'plugin', name: 'Spotify Remote', by: 'ORBIT', ic: 'music', text: 'Play, skip and queue songs by voice, and show what\'s playing on the planet.' },
     { kind: 'plugin', name: 'Calendar Sync', by: 'ORBIT', ic: 'cal', text: 'Read and add events from your calendar; routines can start from your schedule.' },
@@ -108,9 +111,9 @@
         <div class="item-top"><span class="item-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[it.ic] || IC.plug}</svg></span>
           <div><h3>${esc(it.name)}</h3><span class="by">by ${esc(it.by)}</span></div></div>
         <p>${esc(it.text)}</p>
-        ${it.skills ? `<div class="chips">${it.skills.map((k) => `<span>/${esc(k)}</span>`).join('')}</div>` : ''}
+        ${it.kind === 'agent' && it.tools ? `<div class="chips">${[it.model, ...it.tools].filter(Boolean).map((k) => `<span>${esc(k)}</span>`).join('')}</div>` : it.skills ? `<div class="chips">${it.skills.map((k) => `<span>/${esc(k)}</span>`).join('')}</div>` : ''}
         <div class="item-foot"><span class="kind">${it.kind}${it.version ? ' · v' + esc(it.version) : ''}</span>${it.file ? `<a class="get" href="${esc(it.file)}" download>Download <em>${esc(it.size || '')}</em></a>` : '<span class="soon">Coming soon</span>'}</div>
-      </article>`).join('') + (list.length && !term ? `<article class="item placeholder"><p>More plugins and skills<br>when the marketplace opens</p></article>` : '');
+      </article>`).join('') + (list.length && !term ? `<article class="item placeholder"><p>More plugins, agents and skills<br>on the way</p></article>` : '');
     empty.hidden = list.length > 0;
   };
   $$('.seg button').forEach((b) => b.addEventListener('click', () => {
@@ -120,5 +123,5 @@
   }));
   q.addEventListener('input', render);
   render();
-  fetch('plugins/plugins.json').then((r) => (r.ok ? r.json() : null)).then((j) => { LIVE = (j?.plugins || []).map((p) => ({ ...p, ic: p.icon })); render(); }).catch(() => {});
+  fetch('plugins/plugins.json').then((r) => (r.ok ? r.json() : null)).then((j) => { LIVE = [...(j?.plugins || []), ...(j?.agents || []).map((a) => ({ ...a, kind: 'agent' }))].map((p) => ({ ...p, ic: p.icon })); render(); }).catch(() => {});
 })();

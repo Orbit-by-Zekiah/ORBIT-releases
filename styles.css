@@ -135,6 +135,7 @@ h2 { margin: 0; font: 400 clamp(28px, 3.6vw, 44px)/1.15 'Michroma', sans-serif; 
 .item-ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; flex: none; background: rgba(150, 95, 240, .14); color: var(--lav); }
 .item-ic svg { width: 21px; height: 21px; }
 .item.plugin .item-ic { background: rgba(255, 95, 162, .14); color: var(--mag); }
+.item.agent .item-ic { background: rgba(92, 242, 181, .13); color: #5cf2b5; }
 .item h3 { margin: 0; font-size: 16px; font-weight: 700; } .item .by { font-size: 12.5px; color: var(--faint); }
 .item p { margin: 0; color: var(--dim); font-size: 14px; flex: 1; }
 .item-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
