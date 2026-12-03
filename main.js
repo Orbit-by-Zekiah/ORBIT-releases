@@ -72,7 +72,7 @@
     })
     .catch(() => {});
 
-  /* ---------- marketplace: real plugins from plugins/plugins.json, then "coming soon" placeholders ---------- */
+  /* ---------- marketplace: plugins and agents from plugins/plugins.json ---------- */
   const IC = {
     plug: '<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/>',
     spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
@@ -90,22 +90,14 @@
     robot: '<path d="M6 8h12v10H6zM12 4v4M9 12h.01M15 12h.01M9 15h6M3 12v3M21 12v3"/>',
   };
   let LIVE = []; // filled from plugins/plugins.json (plugins and agents)
-  const ITEMS = [
-    { kind: 'plugin', name: 'Spotify Remote', by: 'ORBIT', ic: 'music', text: 'Play, skip and queue songs by voice, and show what\'s playing on the planet.' },
-    { kind: 'plugin', name: 'Calendar Sync', by: 'ORBIT', ic: 'cal', text: 'Read and add events from your calendar; routines can start from your schedule.' },
-    { kind: 'plugin', name: 'Blender Bridge', by: 'ORBIT', ic: 'cube', text: 'Drive Blender from a chat: build scenes, render and save, with steps you can watch.' },
-    { kind: 'plugin', name: 'GitHub Desk', by: 'Community', ic: 'git', text: 'Pull requests, issues and CI in a desk beside your chat.' },
-    { kind: 'skill', name: '/clean-up', by: 'ORBIT', ic: 'broom', text: 'Finds temp files and big leftovers, then asks before anything goes to the Recycle Bin.' },
-    { kind: 'skill', name: '/organize-files', by: 'ORBIT', ic: 'folder', text: 'Proposes a folder plan for any folder and moves files only after you approve.' },
-    { kind: 'skill', name: '/morning-brief', by: 'ORBIT', ic: 'note', text: 'Your day in one card: weather, calendar, reminders and what ORBIT did overnight.' },
-    { kind: 'skill', name: '/skill-creator', by: 'ORBIT', ic: 'spark', text: 'Interviews you, then writes a new skill, plugin or desk for ORBIT.' },
-  ];
+  // only real items: plugins and agents from plugins/plugins.json (no placeholders)
   const market = $('.market'), empty = $('.market-empty'), q = $('.search input');
   let cat = 'all';
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const render = () => {
     const term = q.value.trim().toLowerCase();
-    const list = [...LIVE, ...ITEMS].filter((it) => (cat === 'all' || it.kind === cat) && (!term || (it.name + ' ' + it.text + ' ' + it.by + ' ' + (it.skills || []).join(' ')).toLowerCase().includes(term)));
+    // search matches the name, what it does, its skills or tools, and its creator ("Zeke" or "by Zeke")
+    const list = LIVE.filter((it) => (cat === 'all' || it.kind === cat) && (!term || [it.name, it.text, 'by ' + (it.by || ''), ...(it.skills || []), ...(it.tools || [])].join(' ').toLowerCase().includes(term)));
     market.innerHTML = list.map((it, i) => `
       <article class="item ${it.kind}${it.file ? ' live' : ''}" style="animation-delay:${i * 40}ms">
         <div class="item-top"><span class="item-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[it.ic] || IC.plug}</svg></span>
@@ -113,8 +105,9 @@
         <p>${esc(it.text)}</p>
         ${it.kind === 'agent' && it.tools ? `<div class="chips">${[it.model, ...it.tools].filter(Boolean).map((k) => `<span>${esc(k)}</span>`).join('')}</div>` : it.skills ? `<div class="chips">${it.skills.map((k) => `<span>/${esc(k)}</span>`).join('')}</div>` : ''}
         <div class="item-foot"><span class="kind">${it.kind}${it.version ? ' · v' + esc(it.version) : ''}</span>${it.file ? `<a class="get" href="${esc(it.file)}" download>Download <em>${esc(it.size || '')}</em></a>` : '<span class="soon">Coming soon</span>'}</div>
-      </article>`).join('') + (list.length && !term ? `<article class="item placeholder"><p>More plugins, agents and skills<br>on the way</p></article>` : '');
+      </article>`).join('');
     empty.hidden = list.length > 0;
+    empty.textContent = term ? `Nothing by that name or creator yet.` : cat === 'all' ? 'The marketplace is loading…' : `No ${cat}s in the marketplace yet.`;
   };
   $$('.seg button').forEach((b) => b.addEventListener('click', () => {
     cat = b.dataset.cat;
